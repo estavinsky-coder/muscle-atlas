@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head>
-<body>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>אטלס שרירים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 /* Layout: sticky bar (Home / Back) above one screen at a time: regions grid → muscle cards → anatomy plate or exercise sheet. */
 :root{
@@ -165,11 +166,31 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.15}
 @media (max-width:520px){ .gcard svg{width:52px;height:110px} .gcard{grid-template-columns:1fr 52px} }
 @media (prefers-reduced-motion: reduce){ .gcard{transition:none} .gcard:hover{transform:none} }
 </style>
-
+<link rel="stylesheet" href="/theme/custom.css"><link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+<style>
+html:root:root:root{--paper:#fff;--surface:#fff;--ink-2:#525d92;--line-2:#b9c6e6;--f-display:Rubik,sans-serif;--f-body:Rubik,sans-serif;--f-mono:Rubik,sans-serif;--origin:#0c6b3c;--insertion:#2750b8;--muscle:#b32c3e;--c1:#a3452c;--c2:#7d5296;--c3:#2b5f80;--c4:#7d5a12;--c5:#3f6a2e}
+html[data-theme=dark]:root:root:root{--paper:#1d2648;--surface:#1d2648;--ink-2:#aab4de;--line-2:#3a4675;--origin:#5fdc9d;--insertion:#a0b8ff;--muscle:#ff8b98;--c1:#f0a08a;--c2:#cfaee6;--c3:#8cc2e6;--c4:#e2be6c;--c5:#a5d58e}
+html[data-theme=dark] .tag{color:#131a35}
+html body,html{background-color:var(--bg)}
+.top{max-width:1120px;margin:0 auto;padding:12px 16px 0}.top .hrow{margin:0}
+html body .bar{position:static;background:none;border:0}.bar-in{padding-block:4px}
+.nav{min-height:44px}.crumb,.eyebrow,.eyebrow.lat,.gcard .count,.gcard .names,.key,.mcard .alt,.panel h3,.tag,.plate figcaption,.excard .view,.excard .en,.excard .trains,.excard .note{font-size:16px}
+.credit{font-size:14px;opacity:1}.credit a{display:inline-block;padding:4px 0}
+.eyebrow.lat,.panel h3{letter-spacing:0;text-transform:none}
+.gcard{transition:none;border-width:1.5px}.gcard:hover{transform:none}.gcard .names bdi{white-space:nowrap}
+h1,.lead{background:var(--bg);width:fit-content}
+h2{font-weight:700}.nav{white-space:nowrap}@media(max-width:600px){.crumb{display:none}}
+@media(max-width:400px){.act{font-size:16px;padding-inline:4px}}
+html[data-easy] main{letter-spacing:.03em;word-spacing:.16em;line-height:1.9;font-size:20px}html[data-easy] .acts{grid-template-columns:1fr}
+html[data-easy] :is(.crumb,.eyebrow,.eyebrow.lat,.gcard .count,.gcard .names,.key,.panel h3,.act,.excard .note,.excard .trains){font-size:19px}
+</style>
+</head>
+<body>
+<div class="top"><div class="hrow"><a class="brand" href="/#courses">→ יאללה לומדים</a></div></div>
 <div id="app" dir="rtl" lang="he">
   <header class="bar">
     <div class="bar-in">
-      <button class="nav" id="btnHome" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>בית</button>
+      <button class="nav" id="btnHome" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>כל האזורים</button>
       <button class="nav" id="btnBack" type="button" hidden><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>חזור</button>
       <div class="crumb" id="crumb"></div>
     </div>
@@ -832,7 +853,7 @@ function miniSVG(g){
 const $main=document.getElementById('main'),$back=document.getElementById('btnBack'),$crumb=document.getElementById('crumb');
 const stack=[{v:'home'}];
 const openPanels=new Set();
-let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=false; /* nothing moves until the reader asks */
 let anims=[];
 const findMuscle=id=>{for(const g of GROUPS){const m=g.muscles.find(x=>x.id===id);if(m)return {g,m};}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
